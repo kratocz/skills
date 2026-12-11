@@ -2,6 +2,16 @@
 
 Notable, user-visible changes to the skills in this collection, grouped by the date they landed on `main` and prefixed with the affected skill (or `repo` for collection-wide changes). Mechanical noise — typos, refactors without behavior change — is omitted; the complete history of a single skill is `git log -- skills/<name>/`.
 
+## 2026-12-11
+
+### Added
+
+- **linkedin-profile-edit:** new skill — edit the user's own LinkedIn profile through browser automation (headline, About, positions, Featured, licenses and certifications, Open to Work), including profiles kept in two languages. Carries the traps found over five rounds of edits: simulated typing dropped about 13 of 715 characters in a small text field, so every text is checked against the field's character counter; rich editors accept only typing and select a word by keyboard, not by double-click; each language tab is saved on its own; and a headline was found overwritten by a newly added position a week later although the form had shown no headline checkbox, so the headline is re-read in every language after any position change. Network announcements and post offers are always declined.
+
+### Changed
+
+- **retro:** the docs-audit subagent is now told to write nothing outside the scratch directory named in its brief. "Read-only" did not stop shell redirects: an audit on 2026-12-11 left five URL lists in `/tmp` and in the home directory.
+
 ## 2026-11-16
 
 ### Added

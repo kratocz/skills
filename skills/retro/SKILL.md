@@ -284,6 +284,10 @@ memory subagent when that one runs. Instruct it to:
   project can hold ten worktrees, each with a full copy of every doc),
 - check claims in them against the actual repo state (structure, commands,
   file paths, names),
+- write nothing outside the scratch directory the brief names for it:
+  "read-only" does not stop a shell redirect, and an audit on 2026-12-11 left
+  five URL lists in `/tmp` and in the home directory (so name that directory
+  in the brief),
 - return ONLY a compact list of findings — `file:line — claim — why it is
   outdated — suggested fix` — plus a one-line "checked N files" summary,
 - return nothing else (no file contents).

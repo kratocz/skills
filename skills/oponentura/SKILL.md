@@ -27,6 +27,10 @@ Dispatch one subagent on the strongest available model tier (e.g. Claude Opus, O
 
 Add document-specific targets (a clinical boundary, a legal claim, a calculation) as further numbered items.
 
+**Freeze what the reviewer reads.** Hand it a fixed state — a commit hash, or a copy of the files in a scratch directory — and do not edit the reviewed files until it returns; when edits cannot wait, tell it which commit its findings must hold for. A reviewer chasing a moving target re-verifies instead of reading: on 2026-12-15 a pass over a four-page deliverable ran while the author kept applying fixes, the reviewer reported that the source had changed under it three times, discarded about ten findings that concurrent edits had already made moot, and took 36 minutes.
+
+**A pass on a different model finds different defects.** For a deliverable headed to an outside reader, one pass is the minimum, not the ceiling. On that same deliverable three independent passes (the author's own model, a second model from the same vendor, a model from another vendor) agreed on a handful of points and each added defects the others missed: one caught a contradiction between two pages, another a deduction step the document never stated, the third a diagram that implied an ungated path.
+
 **Output contract.** Numbered findings, most damaging first. Each: (a) the exact quote from the document, (b) what is actually true with the URL it was verified against, (c) severity **CRITICAL** (a load-bearing claim is wrong) / **MEDIUM** (an overclaim or imprecision that changes the nuance) / **LOW** (cosmetic). Close with one paragraph: does the central thesis survive, and what is the single strongest counter-argument found. **Do not list what checks out.** Write in the document's language.
 
 ## After the subagent returns

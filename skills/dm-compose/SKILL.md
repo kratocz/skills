@@ -1,7 +1,7 @@
 ---
 name: dm-compose
 description: Compose a proactive direct message to a colleague — a status check-in, a nudge, a heads-up, a handover note — by gathering the verifiable state first, asking the user what happened outside the tracker, drafting in the recipient's language, and sending only on an explicit go-ahead. Use when the user says "napiš kolegovi", "zeptej se ho, jak mu to jde", "napiš mu, ať…", "pošli mu zprávu", "draft a DM to X", "ask X how it's going", "message the team about Y", or otherwise wants a message they have not received yet — including when the agent may only read the chat (Discord) and the user sends by hand. Replying to messages that arrived is `dm-catchup`; e-mail through the Gmail MCP is `gmail-compose`; whether a teammate has enough work or is waiting on you is `teammate-check`.
-version: 1.2.2
+version: 1.2.3
 license: MIT
 ---
 
@@ -102,6 +102,27 @@ Rules that apply to every outward message, and bite hardest here:
   external contractor who works in English → English.
 - **Continuous paragraphs.** No hard line breaks mid-sentence; the client
   reflows the text itself.
+- **No sign-off.** A chat message — DM or group — does not end with the
+  sender's name or a farewell signature: the client shows who sent it. A
+  signature belongs in e-mail only. Real case (2026-10-29): a group-DM draft
+  ended with the user's first name, and the user struck it as "not an e-mail".
+- **A weekday next to a date is computed, never recalled.** Before writing
+  "do středy 3. 9." or "by Wednesday 3 Sep", run `cal <month> <year>` and
+  read the day off it. Real case (2026-09-01): one draft named two weekdays,
+  both one day off — in a commitment to a manager.
+- **The user's register, not a generic one.** Follow how the user writes to
+  this person: their earlier messages in the thread, their instructions file.
+  Two Czech habits worth checking for:
+  - Second-person pronouns capitalised when the user is on first-name terms
+    (*tykání*) — `Ty`, `Tebe`, `Tobě`, `Ti`, `Tě`, `Tvůj`, `Tvoje`, short
+    forms included. It is a courtesy, not a rule of the language, so do it
+    only when the user does. Beware the demonstrative look-alikes, which stay
+    lowercase: "ty soubory", "ti lidé".
+  - Standard rather than colloquial first-person verbs (`potřebuji`, `mohu`,
+    not `potřebuju`, `můžu`), even when the message is informal.
+
+  Once the register is established, go through every second-person pronoun
+  and first-person verb before showing the draft; these slip in one at a time.
 - **No idioms** in a message to a non-native speaker — "your call", "give me a
   ring", "ballpark" invite literal readings. Say the plain thing.
 - **No internal task IDs** to anyone who does not live in the tracker (a

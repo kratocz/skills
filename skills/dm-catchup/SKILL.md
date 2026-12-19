@@ -2,7 +2,7 @@
 name: dm-catchup
 description: Catch up on direct messages with a named person across whatever IM the environment offers (ClickUp chat, Slack), including thread replies, then summarize, assess what needs action, and draft a reply for approval. Use when the user says "/dm-catchup", "přečti si zprávy od/s <person>", "co mi psal <person>", "catch up on DMs with <person>", or "shrň konverzaci s <person>".
 argument-hint: "[person] [time-window]"
-version: 1.2.1
+version: 1.2.2
 license: MIT
 ---
 
@@ -108,7 +108,15 @@ Deliver three layers, in this order:
    mid-conversation, expand abbreviations at first use ("Virtual Private
    Cloud (VPC)") while keeping team-established ones (QA), and run a
    claim-by-claim audit — every "who did what" must be traceable, tense
-   honest (present tense only for things actually done).
+   honest (present tense only for things actually done). No sign-off: the
+   chat shows the sender, so the reply does not end with the user's name.
+   A weekday next to a date comes from `cal <month> <year>`, never from
+   memory. Match the user's register with this person — in Czech, check
+   whether they capitalise *tykání* pronouns (`Ty`, `Tebe`, `Ti`, `Tě`,
+   `Tvůj`; the demonstratives "ty soubory", "ti lidé" stay lowercase) and
+   whether they write standard first-person verbs (`potřebuji`, `mohu`)
+   rather than colloquial ones; go through every such word before showing
+   the draft.
 
 ### 5. Send only on approval
 

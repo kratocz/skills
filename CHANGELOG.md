@@ -6,6 +6,7 @@ Notable, user-visible changes to the skills in this collection, grouped by the d
 
 ### Changed
 
+- **dm-compose, dm-catchup:** drafts no longer end with a sign-off (the chat shows the sender), take any weekday next to a date from `cal` instead of memory, and follow the user's register with the recipient — in Czech, capitalised *tykání* pronouns and standard first-person verbs when the user writes that way, with the demonstrative look-alikes left lowercase (dm-compose v1.2.3, dm-catchup v1.2.2).
 - **worktree-cleanup:** steps 2–3 now run as one read-only bundled script, `scripts/inventory-worktrees.sh`, instead of a subagent above ten worktrees: per worktree it prints commits on no remote, the `git cherry` result with every `+` commit, uncommitted and untracked files, and each non-regenerable ignored file missing from or differing from the main checkout, untruncated. 14 worktrees came back in one call as 73 lines. Both scripts now treat a Godot `.godot/` cache and `*.pyc` as regenerable; the step names engine caches and says to extend `REGENERABLE` for others, because otherwise the deletion script skips every worktree.
 
 ## 2026-12-11

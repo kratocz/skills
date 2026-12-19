@@ -2,7 +2,7 @@
 name: session-recall
 description: Find the transcript of an earlier agent session — by the `Claude-Session` trailer of a commit, by session UUID, by topic, or by a passage it wrote into a file every session loads — and recover what the USER said in it (their prompts verbatim, in order), which commits that session made, and what was said after its last commit and therefore may never have reached the repo. Use when the user says "/session-recall", "načti předchozí session", "dokázal bys načíst session, kde jsme…", "co jsme řešili minule", "víš, jak jsme se bavili o…", "recall the session where we…", "what did we discuss last time", "load the previous conversation about X", "která session napsala tenhle odstavec", "which session wrote this paragraph". Not time tracking over transcripts — that is tracker-backfill / work-reconcile.
 argument-hint: "[commit | session-uuid | topic keywords]"
-version: 1.1.0
+version: 1.1.1
 allowed-tools: Read, Bash
 license: MIT
 ---
@@ -50,8 +50,11 @@ Two things this skill exists to prevent, both from the founding case (2026-09-24
    - **By commit.** The trailer names the session:
      ```bash
      git log -1 --format='%(trailers:key=Claude-Session,valueonly)' <sha>
-     grep -rl --include='*.jsonl' '<session-id-from-url>' $H/projects/<slug>*/
+     rg -uu -l -F --glob '*.jsonl' '<session-id-from-url>' $H/projects/<slug>*/
      ```
+     Without `rg`, `grep -rl --include='*.jsonl'` gives the same answer about
+     40× slower. `-uu` keeps `rg` from skipping transcripts that an ignore
+     file covers, such as a dotfiles repository holding the harness home.
      The recursive form also reaches `<uuid>/subagents/`; spelling that out as a
      second glob aborts the whole command in zsh (`no matches found`) whenever
      one slug has no subagents.
@@ -89,7 +92,7 @@ Two things this skill exists to prevent, both from the founding case (2026-09-24
      2026-12-19). The author is the transcript where the passage stands
      **inside a tool call** — an edit, a write, a shell heredoc:
      ```bash
-     rg -l -F --glob '*.jsonl' '<snippet>' $H/projects/ > /path/to/scratch/hits.txt
+     rg -uu -l -F --glob '*.jsonl' '<snippet>' $H/projects/ > /path/to/scratch/hits.txt
      while read -r f; do
        n=$(rg -F '<snippet>' "$f" | rg -c '"type":"tool_use"')
        [ -n "$n" ] && echo "$n $f"

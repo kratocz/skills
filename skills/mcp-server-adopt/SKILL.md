@@ -84,7 +84,7 @@ Report the audit as a table of check → result, then state the residual risks p
 
 ## Phase 6 — Install
 
-Fork first when the project is small: a fork protects against the upstream vanishing or rewriting history, and gives you somewhere to land the fixes you will find while reading the code. Follow the user's clone convention (typically: clone upstream to `<projects>/github.com/<upstream-author>/<repo>`, `origin` stays upstream, the fork is a second remote named `fork` over SSH).
+Fork first when the project is small: a fork protects against the upstream vanishing or rewriting history, and gives you somewhere to land the fixes you will find while reading the code. Follow the user's clone convention; the `repo-clone` skill carries one: clone the original to `<projects>/github.com/<upstream-author>/<repo>`, rename its remote to `upstream`, and add the fork as `origin` over SSH, with the default branch tracking `upstream`.
 
 Build, then run the project's tests — now that the audit has cleared them. A build that fails or tests that fail is the falsification from Phase 4 firing; go back to the runner-up.
 

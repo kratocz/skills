@@ -4,6 +4,10 @@ Notable, user-visible changes to the skills in this collection, grouped by the d
 
 ## 2026-12-19
 
+### Added
+
+- **repo-clone:** new skill — clone someone else's GitHub repository to `<root>/github.com/<author>/<repo>`, fork it to the user's account, and wire `upstream` = the original and `origin` = the fork over SSH, with the default branch tracking upstream. Carries the traps: `gh repo fork <repo> --remote` exits 1 without forking, `gh repo fork --clone` leaves the default branch tracking the fork, a fork is confirmed by its parent, and an HTTPS push without the `workflow` scope is refused on workflow files. Verified against an already-forked repository by a literal run of the steps and by a fresh-context agent following the text.
+
 ### Changed
 
 - **session-recall:** a fourth route finds the session that wrote a passage into a file every session loads (`AGENTS.md`, `CLAUDE.md`, memory, a skill): the passage is in hundreds of transcripts, so keep only those where it stands inside a tool call and read the tool name, since a message quoting the passage is a tool call too. Uses `rg`, which took 4 s over 9.5 GB of transcripts where `grep -r` ran past two minutes, and warns that a mistyped snippet matches only the running session (v1.1.0).

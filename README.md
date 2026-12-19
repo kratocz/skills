@@ -57,6 +57,7 @@ The `tracker-*` and `work-*` skills read their configuration from `~/.claude/plu
 
 | Name | Description | Added |
 |---|---|---|
+| [repo-clone](./skills/repo-clone) | Clone someone else's GitHub repository under its author's directory, fork it, and wire `upstream` = original, `origin` = fork over SSH, with the default branch tracking upstream — the `gh repo fork --remote` trap and the stale-tracking `--clone` shortcut avoided | 2026-12-19 |
 | [linkedin-profile-edit](./skills/linkedin-profile-edit) | Edit your own LinkedIn profile through browser automation — headline, About, positions, Featured, certifications — on a profile kept in two languages: text verified by the character counter, each language tab saved on its own, the headline re-read after every position change, network posts declined | 2026-12-11 |
 | [gmail-compose](./skills/gmail-compose) | Send e-mail through the Gmail MCP connector without Gmail linkifying every bare domain into a google.com/url redirect — `htmlBody` generated from the approved Markdown by a bundled script, draft → approval → send → verify against what was actually sent, reply drafts replaced without losing their thread, attachments and inline images | 2026-11-16 |
 | [worktree-cleanup](./skills/worktree-cleanup) | Delete accumulated git worktrees without losing anything — commits proven safe (branches kept), worktree-only files rescued including gitignored ones, live sessions found by process working directory, removal by a guarded dry-run-first script, then prune | 2026-10-27 |

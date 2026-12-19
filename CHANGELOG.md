@@ -2,6 +2,12 @@
 
 Notable, user-visible changes to the skills in this collection, grouped by the date they landed on `main` and prefixed with the affected skill (or `repo` for collection-wide changes). Mechanical noise — typos, refactors without behavior change — is omitted; the complete history of a single skill is `git log -- skills/<name>/`.
 
+## 2026-12-19
+
+### Changed
+
+- **worktree-cleanup:** steps 2–3 now run as one read-only bundled script, `scripts/inventory-worktrees.sh`, instead of a subagent above ten worktrees: per worktree it prints commits on no remote, the `git cherry` result with every `+` commit, uncommitted and untracked files, and each non-regenerable ignored file missing from or differing from the main checkout, untruncated. 14 worktrees came back in one call as 73 lines. Both scripts now treat a Godot `.godot/` cache and `*.pyc` as regenerable; the step names engine caches and says to extend `REGENERABLE` for others, because otherwise the deletion script skips every worktree.
+
 ## 2026-12-11
 
 ### Added

@@ -17,7 +17,7 @@ DO=0; [ "${1:-}" = "--yes" ] && { DO=1; shift; }
 REPO=$(git -C "${1:-.}" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || { echo "FAIL: not a git repository"; exit 1; }
 ROOT=$(git -C "$REPO/.." rev-parse --show-toplevel 2>/dev/null || dirname "$REPO")
 RESCUE=${RESCUE:-$ROOT/.worktree-rescue}
-REGENERABLE=${REGENERABLE:-'(^|/)(node_modules|\.venv|venv|__pycache__|\.pytest_cache|\.ruff_cache|\.mypy_cache|htmlcov|\.terraform|\.gradle|\.next|dist|build|target|[^/]*\.egg-info)(/|$)|(^|/)(\.DS_Store|\.coverage[^/]*|junit\.xml|coverage\.xml|[^/]*\.tfplan|tfplan)$'}
+REGENERABLE=${REGENERABLE:-'(^|/)(node_modules|\.venv|venv|__pycache__|\.pytest_cache|\.ruff_cache|\.mypy_cache|htmlcov|\.terraform|\.gradle|\.next|dist|build|target|[^/]*\.egg-info|\.godot)(/|$)|(^|/)(\.DS_Store|\.coverage[^/]*|junit\.xml|coverage\.xml|[^/]*\.tfplan|tfplan|[^/]*\.pyc)$'}
 IGNORE_PROCS=${IGNORE_PROCS:-'^(OrbStack|com\.docker|Docker)'}
 cd "$ROOT" || exit 1
 

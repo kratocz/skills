@@ -107,13 +107,16 @@ The section heading is whatever heading the draft file uses above the e-mail tex
 - **Do not hard-wrap sentences.** A paragraph is one long line; the reader's client wraps it. In HTML every paragraph is a `<p>`, never `<br>` every 80 characters.
 - **No guesses stated as facts.** Every "who did what" has to be traceable to a source you actually read. When the source is silent, phrase it without an actor or ask.
 - **Write in the recipient's language.** In Czech, polite plural pronouns addressing the recipient are capitalised (`Vám`, `Vás`, `Váš`, `Vaše`) — the convention in letters and client communication. Check them before sending, but beware of false matches inside words (`vysvětlit`, `výsledek`). Czech quotation marks are `&bdquo;…&ldquo;`, the dash `&mdash;`.
+- **Follow the user's register with this recipient.** When the user is on first-name terms (*tykání*) and capitalises second-person pronouns in their own mail, so does the draft: `Ty`, `Tebe`, `Tobě`, `Ti`, `Tě`, `Tvůj`, `Tvoje`, short forms included. It is a courtesy, not a rule of the language, so take it from the user's earlier mail or instructions, not by default. The demonstratives "ty soubory", "ti lidé" stay lowercase. Likewise standard first-person verbs (`potřebuji`, `mohu`) when the user writes them rather than colloquial ones (`potřebuju`, `můžu`). Go through every such word before showing the draft.
+- **A weekday next to a date is computed, never recalled.** Before writing "do středy 3. 9." or "by Wednesday 3 Sep", run `cal <month> <year>` and read the day off it. Real case (2026-09-01): one draft named two weekdays, both one day off, in a commitment to a manager.
 
 ## Checklist before sending
 
 - [ ] Sending `htmlBody`, not just `body`?
 - [ ] Every domain either broken with a span or an honest `<a>` with a text label?
 - [ ] Paragraphs as `<p>`, no hard breaks in the middle of sentences?
-- [ ] Polite pronouns capitalised where the language requires it?
+- [ ] Polite pronouns capitalised where the language requires it, and *tykání* pronouns where the user capitalises them?
+- [ ] Every weekday in the text checked against `cal`?
 - [ ] Draft verified with `list_drafts` and `DRAFT_VIEW_FULL` (sender, recipients, text)?
 - [ ] An explicit "send" from the user?
 - [ ] After sending: `get_message` and a check for `google.com/url?q=`?

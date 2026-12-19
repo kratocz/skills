@@ -6,6 +6,7 @@ Notable, user-visible changes to the skills in this collection, grouped by the d
 
 ### Changed
 
+- **gmail-compose:** the formatting rules and the pre-send checklist now cover *tykání* pronouns capitalised when the user writes them that way (only the polite `Vám`/`Vás` forms were covered), standard first-person verbs when the user prefers them, and a weekday next to a date taken from `cal` rather than memory.
 - **dm-compose, dm-catchup:** drafts no longer end with a sign-off (the chat shows the sender), take any weekday next to a date from `cal` instead of memory, and follow the user's register with the recipient — in Czech, capitalised *tykání* pronouns and standard first-person verbs when the user writes that way, with the demonstrative look-alikes left lowercase (dm-compose v1.2.3, dm-catchup v1.2.2).
 - **worktree-cleanup:** steps 2–3 now run as one read-only bundled script, `scripts/inventory-worktrees.sh`, instead of a subagent above ten worktrees: per worktree it prints commits on no remote, the `git cherry` result with every `+` commit, uncommitted and untracked files, and each non-regenerable ignored file missing from or differing from the main checkout, untruncated. 14 worktrees came back in one call as 73 lines. Both scripts now treat a Godot `.godot/` cache and `*.pyc` as regenerable; the step names engine caches and says to extend `REGENERABLE` for others, because otherwise the deletion script skips every worktree.
 

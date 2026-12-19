@@ -32,6 +32,27 @@ Run `git status --short` and `git diff --cached --stat`.
 
 Never run `git add` blindly without asking. Never use `--no-verify` anywhere in this skill.
 
+### Staging only your own lines in a shared file
+
+When a file you are about to commit also holds someone else's uncommitted edits — another agent session working in the same checkout, or the user's own work in progress — staging "your hunks" is not enough: their fix can sit on the very line you changed, and `git add -p` cannot split a line. Seen 2026-10-22: one line of a course document was staged whole because it carried this session's sentence, and with it went three number corrections from a parallel session; that session's message caught it, the check did not.
+
+1. Compare every line you changed against HEAD word by word:
+   ```bash
+   git diff --word-diff=plain --word-diff-regex='[^[:space:]]+' -- <file>
+   ```
+   A changed chunk can hold both edits at once (`[-beta 10-]{+BETA 12+}`) — read each one for words you did not write.
+2. Build the index version from HEAD plus only your own replacements, and stage that blob without touching the working tree:
+   ```bash
+   MODE=$(git ls-files -s -- <file> | cut -d' ' -f1)   # keep the file's mode
+   git show HEAD:<file> > /path/to/scratch/base         # a scratch path outside the repo
+   # apply each of your replacements to that copy, asserting each anchor occurs exactly once
+   BLOB=$(git hash-object -w /path/to/scratch/base)
+   git update-index --cacheinfo "$MODE,$BLOB,<file>"
+   ```
+3. Verify both halves: `git diff --cached --word-diff` shows only your changes, and `git diff` still shows the other edits, unstaged.
+
+Verified 2026-12-19 on a throwaway repo: a line holding both an own and a foreign edit came out with only the own one staged, the foreign one left in the working tree, and the file's `100755` mode kept.
+
 ## 2. Read the staged diff
 
 - `git diff --cached` for content (cap output mentally if it's huge — focus on file headers and key hunks).

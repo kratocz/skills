@@ -105,8 +105,8 @@ Two things this skill exists to prevent, both from the founding case (2026-09-24
      byte for byte and keep it free of quotes and line breaks, which the
      JSONL escapes: a snippet mistyped by one word matches only the running
      session — the search command itself contains it — and reads exactly
-     like "nobody wrote this". Use `rg` over the whole tree; `grep -r` took
-     over two minutes on 9.5 GB of transcripts where `rg -l` took 4 s.
+     like "nobody wrote this". Use `rg` over the whole tree: on 9.5 GB of
+     transcripts one `grep -rlF` pass took 100 s and `rg -l` 2.3 s.
 
    Exclude the running session. In Claude Code its UUID is the second-to-last
    component of the scratchpad path in your system prompt; elsewhere it is the

@@ -1,8 +1,8 @@
 ---
 name: session-recall
-description: Find the transcript of an earlier agent session — by the `Claude-Session` trailer of a commit, by session UUID, or by topic — and recover what the USER said in it (their prompts verbatim, in order), which commits that session made, and what was said after its last commit and therefore may never have reached the repo. Use when the user says "/session-recall", "načti předchozí session", "dokázal bys načíst session, kde jsme…", "co jsme řešili minule", "víš, jak jsme se bavili o…", "recall the session where we…", "what did we discuss last time", "load the previous conversation about X". Not time tracking over transcripts — that is tracker-backfill / work-reconcile.
+description: Find the transcript of an earlier agent session — by the `Claude-Session` trailer of a commit, by session UUID, by topic, or by a passage it wrote into a file every session loads — and recover what the USER said in it (their prompts verbatim, in order), which commits that session made, and what was said after its last commit and therefore may never have reached the repo. Use when the user says "/session-recall", "načti předchozí session", "dokázal bys načíst session, kde jsme…", "co jsme řešili minule", "víš, jak jsme se bavili o…", "recall the session where we…", "what did we discuss last time", "load the previous conversation about X", "která session napsala tenhle odstavec", "which session wrote this paragraph". Not time tracking over transcripts — that is tracker-backfill / work-reconcile.
 argument-hint: "[commit | session-uuid | topic keywords]"
-version: 1.0.2
+version: 1.1.0
 allowed-tools: Read, Bash
 license: MIT
 ---
@@ -45,7 +45,7 @@ Two things this skill exists to prevent, both from the founding case (2026-09-24
    Filenames are session UUIDs with no date; the `mtime` is the session's last
    activity. Ignore `<uuid>/subagents/*.jsonl` unless the trail leads there.
 
-2. **Find the session.** Three routes, in order of reliability:
+2. **Find the session.** Four routes, in order of reliability:
 
    - **By commit.** The trailer names the session:
      ```bash
@@ -81,6 +81,32 @@ Two things this skill exists to prevent, both from the founding case (2026-09-24
      each file and keep the prompts that match the topic word **and** a second
      word, e.g. `select($t|test("chatgpt";"i")) | select($t|test("voice|mcp|tmux";"i"))`.
      The user's own questions then show directly which session it was.
+   - **By text the session wrote into a file every session loads.** To find
+     who wrote a paragraph of an instructions file (`AGENTS.md`, `CLAUDE.md`),
+     a memory note or a skill, a plain search for the passage is useless: the
+     file sits in the context of every session that loaded it, so its text
+     is in hundreds of transcripts (864 for one `CLAUDE.md` heading on
+     2026-12-19). The author is the transcript where the passage stands
+     **inside a tool call** — an edit, a write, a shell heredoc:
+     ```bash
+     rg -l -F --glob '*.jsonl' '<snippet>' $H/projects/ > /path/to/scratch/hits.txt
+     while read -r f; do
+       n=$(rg -F '<snippet>' "$f" | rg -c '"type":"tool_use"')
+       [ -n "$n" ] && echo "$n $f"
+     done < /path/to/scratch/hits.txt
+     rg -F '<snippet>' <candidate> | rg '"type":"tool_use"' \
+       | jq -r '[.timestamp, ([.message.content[]? | select(.type=="tool_use") | .name] | join(","))] | @tsv'
+     ```
+     The last line names the tool and the time for each remaining candidate:
+     an `Edit` or `Write` is the author, while a message or a review that
+     merely quotes the passage is also a tool call and is not. On 2026-12-19
+     that left three candidates out of 864, one of them an `Edit` on the
+     date the paragraph's own case gave. Copy the snippet from the file
+     byte for byte and keep it free of quotes and line breaks, which the
+     JSONL escapes: a snippet mistyped by one word matches only the running
+     session — the search command itself contains it — and reads exactly
+     like "nobody wrote this". Use `rg` over the whole tree; `grep -r` took
+     over two minutes on 9.5 GB of transcripts where `rg -l` took 4 s.
 
    Exclude the running session. In Claude Code its UUID is the second-to-last
    component of the scratchpad path in your system prompt; elsewhere it is the

@@ -2,6 +2,12 @@
 
 Notable, user-visible changes to the skills in this collection, grouped by the date they landed on `main` and prefixed with the affected skill (or `repo` for collection-wide changes). Mechanical noise — typos, refactors without behavior change — is omitted; the complete history of a single skill is `git log -- skills/<name>/`.
 
+## 2026-12-29
+
+### Changed
+
+- **gmail-compose:** a letter that matters goes out through a draft: `create_draft` → `get_draft` with `FULL_CONTENT` → compare sender, recipients, subject, thread and body with the approved text → `send_message(draftId=…)`, which keeps the thread. `reply` shows the headers only after the message is gone. The pre-send checklist accepts `get_draft` as the draft check.
+
 ## 2026-12-19
 
 ### Added

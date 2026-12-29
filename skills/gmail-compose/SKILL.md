@@ -72,6 +72,8 @@ Never leave a bare URL as the link text; that is exactly what Gmail rewrites.
 
    **Verify a draft right after creating it** with `list_drafts` and `view: DRAFT_VIEW_FULL` (e.g. with `query: "subject:<word from the subject>"`): it returns `sender`, `toRecipients`, `ccRecipients`, `subject` and the full `htmlBody`, so sender, recipients and text can be compared with the approved file. Verified 2026-11-16. The default `list_drafts` without `view` returns only metadata, and `get_thread` does not return drafts. This does not verify attachments, so for a draft with attachments ask the user to check them in Gmail.
 
+   **For a letter that matters, send through a draft, so the headers are checked before it leaves.** `create_draft` (with `replyToMessageId` for a reply) → `get_draft(draftId, messageFormat=FULL_CONTENT)` → compare sender, `to`, `cc`, subject, `threadId` and `htmlBody` with the approved file → `send_message(draftId=…)`, which sends the draft as is and keeps it in its thread. `reply` shows none of this until the message is gone, which matters most on an account with several sender addresses. Verified 2026-12-29 on a reply that was sent. The explicit "send" from step 2 covers the whole sequence as long as the draft matches the approved text.
+
 ## Replacing a reply draft: `update_draft` detaches the thread
 
 `update_draft` rewrites the text but **detaches the draft from its thread** — it loses In-Reply-To and the draft's `threadId` becomes its own `messageId` (verified 2026-08-20). For a standalone message `update_draft` is fine; for a reply in a thread do this instead:
@@ -117,6 +119,6 @@ The section heading is whatever heading the draft file uses above the e-mail tex
 - [ ] Paragraphs as `<p>`, no hard breaks in the middle of sentences?
 - [ ] Polite pronouns capitalised where the language requires it, and *tykání* pronouns where the user capitalises them?
 - [ ] Every weekday in the text checked against `cal`?
-- [ ] Draft verified with `list_drafts` and `DRAFT_VIEW_FULL` (sender, recipients, text)?
+- [ ] Draft verified with `get_draft` and `FULL_CONTENT`, or `list_drafts` and `DRAFT_VIEW_FULL` (sender, recipients, text)?
 - [ ] An explicit "send" from the user?
 - [ ] After sending: `get_message` and a check for `google.com/url?q=`?

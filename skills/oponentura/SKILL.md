@@ -25,7 +25,7 @@ Dispatch one subagent on the strongest available model tier (e.g. Claude Opus, O
 4. **Unverified sources.** Whether anything tagged unread, unverified or from memory carries a load-bearing claim (a table row, a summary bullet, a recommendation).
 5. **Internal consistency.** Summary vs body vs tables; recommendations vs the evidence the document itself cites.
 
-Add document-specific targets (a clinical boundary, a legal claim, a calculation) as further numbered items.
+Add document-specific targets (a clinical boundary, a legal claim, a calculation) as further numbered items. For a document that goes to a client or another outside reader (an estimate, a proposal, an offer), always add two: **statements attributed to the reader** that the sources do not support, including the author's own proposals labelled as the reader's decisions, and **wording that commits the author** to more than intended (a definition of done tied to a result the author does not control, an absolute promise, a caveat that stands in one document of the set and is missing from another). On 2026-12-29 a set of three client documents had every sum right, and all three serious findings were of these two kinds.
 
 **Freeze what the reviewer reads.** Hand it a fixed state — a commit hash, or a copy of the files in a scratch directory — and do not edit the reviewed files until it returns; when edits cannot wait, tell it which commit its findings must hold for. A reviewer chasing a moving target re-verifies instead of reading: on 2026-12-15 a pass over a four-page deliverable ran while the author kept applying fixes, the reviewer reported that the source had changed under it three times, discarded about ten findings that concurrent edits had already made moot, and took 36 minutes.
 
@@ -37,7 +37,7 @@ Add document-specific targets (a clinical boundary, a legal claim, a calculation
 
 1. **Verify the top 2–3 findings yourself** before touching the text — open the source the reviewer cites. A reviewer under a "refute" brief overreaches sometimes; a finding you cannot reproduce is dropped, not applied.
 2. **Apply** the confirmed findings: rewrite the claims, downgrade "fact" to what the evidence supports, re-tag sources, add the reviewer's sources to the bibliography with a tag that says the reviewer verified them (e.g. `[verified by review: abstract, YYYY-MM-DD]`).
-3. **Record** in the document header: date, number of findings by severity, the strongest counter-argument, and what changed because of it. A document that hides its own review is not reviewed.
+3. **Record** in the document header: date, number of findings by severity, the strongest counter-argument, and what changed because of it. A document that hides its own review is not reviewed. Exception: a document sent to an outside reader carries no review record in its header; put it in the project's internal notes or the commit message instead.
 4. Anything added to the document *after* the pass gets its own scoped pass: same contract, brief limited to the new parts.
 
 ## Quick reference
@@ -56,4 +56,4 @@ Add document-specific targets (a clinical boundary, a legal claim, a calculation
 - Verifying a finding's *fix* with a tool that is not the one that will run it. A probe through a look-alike path proves the look-alike: on 2026-10-08 a CloudWatch alarm design was "verified" with `get-metric-data` (missing metric → no data) and then paged on staging, because the *alarm engine* evaluates a missing metric as 0. When the reviewer itself marks its evidence as an inference (it did: "~85 %"), the fix stays untested until the real path has run it.
 - Running the pass in the same context that wrote the document — the anchor survives.
 - Treating the pass as a gate to pass rather than a source of edits: a pass with zero applied changes on a non-trivial document usually means the brief was too soft.
-- Skipping the header record, so the next session repeats the same pass or trusts an untested draft.
+- Skipping the review record (header, or internal notes for an outward-facing document), so the next session repeats the same pass or trusts an untested draft.

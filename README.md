@@ -86,6 +86,7 @@ The `tracker-*` and `work-*` skills read their configuration from `~/.claude/plu
 | [dm-catchup](./skills/dm-catchup) | Catch up on DMs with a person across ClickUp chat/Slack — threads expanded, summary + assessment + approved-draft reply | 2026-08-18 |
 | [resource-busy](./skills/resource-busy) | Find which process blocks an eject/unmount or holds a file — incl. holders invisible to lsof/fuser (TM snapshot mounts, mount namespaces) — and release it safely | 2026-08-18 |
 | [mcp-server-adopt](./skills/mcp-server-adopt) | Find, compare, security-vet, install and verify a third-party MCP server — audit runs *before* any build | 2026-08-18 |
+| [software-vet](./skills/software-vet) | Vet a third-party program before it runs: fork versus original, pinned commit, full read by parallel agents, build without network, macOS sandbox profile proven by a bundled probe, wrapper, written record | 2026-12-29 |
 | [decision-analysis](./skills/decision-analysis) | Context-anchored decision analysis ending in a verdict: dated decision rules before research, sourced claims, durable layer vs dated snapshot | 2026-08-10 |
 | [skillify](./skills/skillify) | Analyze this session (and, on demand, past transcripts) for repeatable workflows worth capturing as a skill | 2026-07-17 |
 | [kodex](./skills/kodex) | Thinking codex — rules 0–17 + pre-delivery self-test; pair with the one-line always-on rule pointer | 2026-07-10 |

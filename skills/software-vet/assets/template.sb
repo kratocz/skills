@@ -1,0 +1,32 @@
+; Template for sandbox-exec. Parameters: HOME, ROOT (program), DATA (its own data), TMP, CACHE.
+; Pass every path with symlinks resolved. Prove the result with scripts/sandbox_probe.py.
+(version 1)
+(allow default)
+
+; Network: only accept connections from this machine.
+(deny network*)
+(allow network-bind network-inbound (local ip "localhost:*"))
+; Uncomment only if the program has to call other local services:
+; (allow network-outbound (remote ip "localhost:*"))
+
+; Reading: the home folder and other disks are closed except for what is listed.
+(deny file-read* (subpath (param "HOME")) (subpath "/Volumes"))
+(allow file-read-metadata (subpath (param "HOME")))
+(allow file-read* (subpath (param "ROOT")) (subpath (param "DATA")))
+
+; Writing: nothing except its own data, temporary files and caches.
+(deny file-write*)
+(allow file-write*
+  (literal "/dev/null") (literal "/dev/dtracehelper") (literal "/dev/tty")
+  (subpath (param "DATA")) (subpath (param "TMP")) (subpath (param "CACHE")))
+
+; Programs: only its own; add others one by one with (literal "/usr/sbin/sysctl").
+(deny process-exec*)
+(allow process-exec* (subpath (param "ROOT")))
+
+; "open" and Apple Events would start or drive applications outside the sandbox.
+(deny appleevent-send)
+(deny mach-lookup
+  (global-name "com.apple.coreservices.launchservicesd")
+  (global-name "com.apple.coreservices.appleevents")
+  (global-name-regex #"^com\.apple\.lsd\."))

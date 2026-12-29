@@ -4,6 +4,10 @@ Notable, user-visible changes to the skills in this collection, grouped by the d
 
 ## 2026-12-29
 
+### Added
+
+- **software-vet:** new skill — vet a third-party program before it runs, build it from the reviewed commit and run it confined. Bundles a `sandbox-exec` template, a wrapper and `sandbox_probe.py`, which tests a profile from the inside and has a control run, because an unreachable target proves nothing. The probe was checked against a working profile and against one that looks strict and lets the internet through (`(allow network* (local ip "localhost:*"))`). The workflow was carried out once end to end; it has not been run by a fresh-context agent, and Linux is untested.
+
 ### Changed
 
 - **gmail-compose:** a letter that matters goes out through a draft: `create_draft` → `get_draft` with `FULL_CONTENT` → compare sender, recipients, subject, thread and body with the approved text → `send_message(draftId=…)`, which keeps the thread. `reply` shows the headers only after the message is gone. The pre-send checklist accepts `get_draft` as the draft check.

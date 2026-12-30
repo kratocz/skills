@@ -11,6 +11,7 @@ Notable, user-visible changes to the skills in this collection, grouped by the d
 ### Changed
 
 - **init-project:** new optional step 0 for splitting part of an existing repository out into a new one with its history: clone and `git filter-repo`, read what the history brings along, fix and validate the moved files, and delete from the source only after the push.
+- **software-vet:** step 1 now also weighs the project itself: age of the account, repository and domain, who stands behind it, who uploaded the binaries, notarization, and hostile advice in issue comments. A plain trust question stops after steps 1, 2 and 4.
 
 ## 2026-12-29
 

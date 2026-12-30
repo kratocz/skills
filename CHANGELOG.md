@@ -8,6 +8,10 @@ Notable, user-visible changes to the skills in this collection, grouped by the d
 
 - **upstream-issue:** new skill — report a bug to a third-party project: search for duplicates, reproduce it apart from the live system with a control case and on the newest version, test the fix, let a fresh reviewer refute the text, follow the project's issue form, choose a title its users understand, and post only the approved text. Distilled from one report carried out end to end; it has not been run by a fresh-context agent.
 
+### Changed
+
+- **init-project:** new optional step 0 for splitting part of an existing repository out into a new one with its history: clone and `git filter-repo`, read what the history brings along, fix and validate the moved files, and delete from the source only after the push.
+
 ## 2026-12-29
 
 ### Added

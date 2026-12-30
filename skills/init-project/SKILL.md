@@ -1,6 +1,6 @@
 ---
 name: init-project
-description: Bootstrap a new project repository — creates .gitignore (with macOS junk + project-type-specific entries), AGENTS.md, CLAUDE.md, README.md, runs git init if needed, commits the baseline, and optionally creates a GitHub repo via gh CLI. Use when the user wants to initialize a new project, says "založ projekt", "inicializuj projekt", "bootstrap repo", "/init-project", or has just created/inherited a new directory and wants the standard baseline files in place.
+description: Bootstrap a new project repository — creates .gitignore (with macOS junk + project-type-specific entries), AGENTS.md, CLAUDE.md, README.md, runs git init if needed, commits the baseline, and optionally creates a GitHub repo via gh CLI. Use when the user wants to initialize a new project, says "založ projekt", "inicializuj projekt", "bootstrap repo", "/init-project", or has just created/inherited a new directory and wants the standard baseline files in place. Also covers splitting part of an existing repository out into a new one with its history ("přesuň to do nového repa", "vyčleň to do vlastního projektu", "split this out into its own repo").
 license: MIT
 ---
 
@@ -9,6 +9,19 @@ license: MIT
 Bootstrap a new project at the **target directory**. By default that is the user's current `pwd` — do not wander off to some other directory you picked yourself. Never overwrite existing user content; only **append** to existing `.gitignore`, and **skip** an existing `AGENTS.md` / `CLAUDE.md` / `README.md` (tell the user it already exists).
 
 **When the user names a different target** — a path in the invocation, "založ projekt v `../foo`", a sibling of the current repo — that path is the target, and it may not exist yet. Create it (`mkdir -p`) and run every step below against it, using absolute paths or `git -C <target>` rather than relying on a persistent `cd`; in some harnesses the shell's working directory resets between calls. Confirm the resolved absolute path in your first message so a typo in a relative path surfaces before a repo gets created in the wrong place.
+
+## 0. Only when the project is split out of an existing repository
+
+Skip this section for an empty or ordinary directory. When the user wants part of a repository moved into a project of its own, bring its history along: it says why each thing is the way it is. Copying the files loses that.
+
+1. **Survey first.** The source is clean and pushed. List the paths that move and grep the whole source for references to them (docs, configs, scripts, scheduled jobs, other repositories). Check whether anything running uses the old path, and tell the user if a script they start by hand is about to change its address.
+2. **Clone and filter, never filter the source.** `git clone --no-local <source> <target>`, then in the target `git filter-repo --path <dir>/ --path <file> --path-rename <old>/:<new>/`. `filter-repo` removes the `origin` remote, so nothing can be pushed back by mistake.
+3. **Read what came along.** `git ls-files` shows only the current files, but the history also holds every deleted version of those paths and the full commit messages, which may mention unrelated work from the source. For a public target read them all before the push, or start from a fresh history.
+4. **Fix the moved files:** relative links, absolute paths, names of the old repository. Run or validate each script and config from its new location. For Docker Compose, `docker compose up -d --dry-run` shows whether running containers would be recreated; the project name must stay the same, or the data volumes seem to disappear.
+5. **Do steps 1–9 below** for the baseline files, the commit and the remote.
+6. **Delete from the source last,** after the push succeeded and `diff -r` shows that every file arrived. Leave a pointer to the new repository where the old docs were, and grep again for the old path.
+
+Done this way on 2026-12-30: twelve commits of history moved, sixteen running containers kept running.
 
 Follow these steps in order. Where a step calls for a decision the user should make, ask them — as an explicit set of options wherever the answer is a choice.
 

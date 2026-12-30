@@ -2,6 +2,12 @@
 
 Notable, user-visible changes to the skills in this collection, grouped by the date they landed on `main` and prefixed with the affected skill (or `repo` for collection-wide changes). Mechanical noise — typos, refactors without behavior change — is omitted; the complete history of a single skill is `git log -- skills/<name>/`.
 
+## 2026-12-30
+
+### Added
+
+- **upstream-issue:** new skill — report a bug to a third-party project: search for duplicates, reproduce it apart from the live system with a control case and on the newest version, test the fix, let a fresh reviewer refute the text, follow the project's issue form, choose a title its users understand, and post only the approved text. Distilled from one report carried out end to end; it has not been run by a fresh-context agent.
+
 ## 2026-12-29
 
 ### Added

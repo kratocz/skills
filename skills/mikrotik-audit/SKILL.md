@@ -109,7 +109,7 @@ Respond in the user's preferred language (infer from project AGENTS.md / CLAUDE.
 - `autorun.rsc`, `.auto.rsc`, unknown `.npk` packages in root → persistence indicators.
 
 ### `logs.txt`
-- Repeated `login failure` from foreign IPs → brute-force.
+- Repeated `login failure` from foreign IPs → brute-force. First rule out the user's own vulnerability scanner: hundreds of vendor default names (`MGR`, `SPOOLMAN`, `3comcso`, `cisco`) within seconds are a default-credential check. Compare the source address and the time with the scanner's schedule before calling it an attack. Lines ending in `via api` may carry no address, so there only the time can link them; say that it is an inference.
 - `critical` / `error` events.
 - Unexpected `dhcp` / `dns` / `account` activity.
 

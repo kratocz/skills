@@ -2,6 +2,12 @@
 
 Notable, user-visible changes to the skills in this collection, grouped by the date they landed on `main` and prefixed with the affected skill (or `repo` for collection-wide changes). Mechanical noise — typos, refactors without behavior change — is omitted; the complete history of a single skill is `git log -- skills/<name>/`.
 
+## 2027-01-01
+
+### Changed
+
+- **mikrotik-audit:** repeated `login failure` entries are compared with the user's own vulnerability scanner before they are called a brute-force attack; `via api` entries may carry no address.
+
 ## 2026-12-30
 
 ### Added

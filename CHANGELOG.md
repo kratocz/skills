@@ -2,6 +2,12 @@
 
 Notable, user-visible changes to the skills in this collection, grouped by the date they landed on `main` and prefixed with the affected skill (or `repo` for collection-wide changes). Mechanical noise — typos, refactors without behavior change — is omitted; the complete history of a single skill is `git log -- skills/<name>/`.
 
+## 2027-01-02
+
+### Changed
+
+- **software-vet:** a ready-made macOS app is checked for its signature, notarization and match with the source without opening it.
+
 ## 2027-01-01
 
 ### Changed
